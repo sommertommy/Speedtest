@@ -50,8 +50,8 @@ position:absolute;
 top:calc(50% - 21px);
 width:42px;height:42px;
 border-radius:50%;
-box-shadow:0 0 14px currentColor;
-background:currentColor
+background:currentColor;
+box-shadow:0 0 14px currentColor
 }
 
 #pulse{
@@ -72,13 +72,31 @@ to{background:rgba(0,188,212,0);opacity:0}
 #hud{
 position:fixed;
 top:30px;right:40px;
-text-align:right;z-index:10
+text-align:right;
+z-index:10
 }
 #timeLeft{font-size:48px}
 #currentSeq{font-size:18px;opacity:.7}
 
+/* GLOBAL FLOW BAR */
+#flowProgress{
+position:fixed;
+top:0;left:0;
+width:100%;
+height:6px;
+background:rgba(255,255,255,.08);
+z-index:25
+}
+#flowBar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#00d469,#00bcd4,#8200d4,#e37a35,#d4007d);
+transition:width .2s linear
+}
+
 #overlay{
-position:fixed;inset:0;
+position:fixed;
+inset:0;
 pointer-events:none;
 display:flex;
 align-items:center;
@@ -93,6 +111,7 @@ transition:.35s;
 text-shadow:0 0 25px rgba(0,188,212,.7)
 }
 #sequenceName.show{opacity:1;transform:scale(1)}
+#sequenceName.gameover #soonLabel{display:none}
 #soonLabel{
 font-family:Arial, sans-serif;
 font-size:18px;
@@ -102,25 +121,42 @@ margin-bottom:10px
 }
 #nextSeq{font-size:72px}
 
+/* CONTROLS */
 .controls{
 position:fixed;
 left:5%;
 top:5%;
-z-index:30
+z-index:30;
+display:flex;
+flex-direction:column;
+gap:10px
 }
 .controls button{
 font-size:20px;
-padding:12px 32px;
+padding:14px 32px;
 background:#0a363c;
 border:2px solid #0b363c;
-border-radius:12px;
+border-radius:14px;
 color:white
 }
 .hidden{display:none}
 
+/* MOBILE */
 @media(max-width:768px){
-.controls button{
-font-size:26px;
-padding:20px 46px;
-}
+  .controls{
+    left:0;right:0;bottom:0;top:auto;
+    width:100%;
+    padding:12px;
+    flex-direction:row;
+    gap:12px;
+    background:linear-gradient(to top, rgba(5,5,5,.9), rgba(5,5,5,0))
+  }
+  .controls button{
+    flex:1;
+    font-size:24px;
+    padding:20px 0;
+    border-radius:18px
+  }
+  #timeLeft{font-size:36px}
+  #nextSeq{font-size:48px}
 }
